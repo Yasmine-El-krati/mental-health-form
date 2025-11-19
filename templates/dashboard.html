@@ -1,0 +1,70 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Real-Time Dashboard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+
+  <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 18px; }
+    table { border-collapse: collapse; width: 100%; table-layout: fixed; }
+    th, td { border: 1px solid #ddd; padding: 6px; font-size: 13px; word-wrap: break-word; }
+    th { background: #f4f4f4; }
+    #new-alert { color: green; margin-bottom: 8px; }
+    .small { font-size: 12px; color: #666; }
+    #table-body tr:nth-child(1) { background: #f9fff9; }
+
+    .two h1 span {
+  font-size: 13px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  line-height: 3em;
+  padding-left: 0.25em;
+  color: rgba(0, 0, 0, 0.4);
+  padding-bottom: 10px;
+  color: green;
+}
+.alt-two h1 {
+  text-align:center;
+}
+.alt-two h1:before {
+  left:50%; margin-left:-30px;
+}
+
+  </style>
+</head>
+<body>
+ <!--<h2>Real-Time Dashboard</h2>
+  <div id="new-alert" class="small">Waiting for new submissions...</div>-->
+
+<div class="two alt-two">
+  <h1>Real-Time Dashboard
+  <span class="small">Waiting for new submissions...</span>
+  </h1>
+</div>
+
+
+  <table id="submissions-table">
+    <thead>
+      <tr>
+        {% for c in columns %}
+        <th style="min-width:120px">{{ c }}</th>
+        {% endfor %}
+      </tr>
+    </thead>
+    <tbody id="table-body">
+      {% for row in rows %}
+      <tr>
+        {% for c in columns %}
+        <td>{{ row[c] }}</td>
+        {% endfor %}
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <script src="{{ url_for('static', filename='dashboard.js') }}"></script>
+</body>
+</html>
